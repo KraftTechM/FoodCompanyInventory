@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Node.js (if introduced later)
+node_modules/
+
+# Logs and operating system files
+*.log
+.DS_Store
+Thumbs.db

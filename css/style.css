@@ -1,0 +1,42 @@
+
+/* General page settings */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f6f8;
+    color: #263238;
+}
+
+/* Application header */
+
+header {
+    background-color: #244b3c;
+    color: white;
+    padding: 25px 40px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+/* Main content */
+
+main {
+    padding: 30px 40px;
+}
+
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
