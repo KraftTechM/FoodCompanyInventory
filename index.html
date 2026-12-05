@@ -1,37 +1,49 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>FoodStock Manager</title>
-
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FoodStock Manager | Inventory</title>
+  <link rel="stylesheet" href="css/style.css"><script src="js/app.js" defer></script>
 </head>
-
 <body>
-
-    <header>
-        <h1>FoodStock Manager</h1>
-        <p>Food Inventory & Expiration Management System</p>
-    </header>
-
-    <main>
-        <section id="dashboard">
-            <h2>Inventory Dashboard</h2>
-            <p>Welcome to your inventory management system.</p>
-        </section>
-
-        <section id="inventory">
-            <h2>Product Inventory</h2>
-            <p>Product records will appear here.</p>
-        </section>
-    </main>
-
-    <script src="js/app.js"></script>
-
-</body>
-
-</html>
+<header class="topbar"><div class="brand"><b class="mark">FS</b><div><h1>FoodStock Manager</h1><small>Inventory control workspace</small></div></div><span>● CSV-backed inventory</span></header>
+<main class="container">
+  <section class="heading"><div><p class="eyebrow">WAREHOUSE OVERVIEW</p><h2>Inventory</h2><p class="muted">Manage products, stock levels and upcoming expiration dates.</p></div><p class="muted">Calculated as of <strong id="asOf">—</strong></p></section>
+  <section class="metrics">
+    <article><small>Total products</small><strong id="total">—</strong><span>Inventory records</span></article>
+    <article class="warning"><small>Expiring within 30 days</small><strong id="expiring">—</strong><span>Requires attention</span></article>
+    <article class="danger"><small>Expired products</small><strong id="expired">—</strong><span>Past expiration date</span></article>
+    <article class="success"><small>More than 30 days left</small><strong id="ok">—</strong><span>Within date range</span></article>
+  </section>
+  <section class="panel actions-panel">
+    <div><h3>Inventory actions</h3><p class="muted">Changes are saved directly to the master CSV in the data folder.</p></div>
+    <div class="action-buttons">
+      <button id="addProduct" class="primary" type="button">＋ Add product</button>
+      <label class="button-like" for="importFile">↑ Import CSV</label><input id="importFile" type="file" accept=".csv,text/csv" hidden>
+      <a class="button-like" href="/api/export">↓ Export CSV</a>
+    </div>
+    <p id="saveStatus" class="status-note" role="status">Connected to local CSV storage.</p>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><h3>Product inventory</h3><p class="muted" id="resultInfo">Loading…</p></div><button id="reset" type="button">Reset filters</button></div>
+    <div class="filters">
+      <label>Search<input id="search" type="search" placeholder="Product, SKU, brand or batch"></label>
+      <label>Category<select id="category"><option value="">All categories</option></select></label>
+      <label>Expiry status<select id="expiry"><option value="">All statuses</option><option value="expired">Expired</option><option value="expiring">Expires within 30 days</option><option value="ok">More than 30 days</option><option value="unknown">Date unavailable</option></select></label>
+      <label>Stock status<select id="stock"><option value="">All stock levels</option></select></label>
+    </div>
+    <div class="table-wrap"><table><thead><tr>
+      <th><button data-sort="SKU">SKU ↕</button></th><th><button data-sort="Product_Name">Product ↕</button></th><th>Category</th><th>Batch / Lot</th><th><button data-sort="Expiry_Date">Expiry date ↕</button></th><th>Days left</th><th>Quantity</th><th>Location</th><th>Expiry status</th><th>Stock</th><th>Actions</th>
+    </tr></thead><tbody id="rows"><tr><td colspan="11">Loading inventory…</td></tr></tbody></table></div>
+    <div class="table-foot"><span id="rowCount">—</span><span class="muted">Expiry status is calculated dynamically from Expiry_Date.</span></div>
+  </section>
+  <p id="error" class="error" hidden></p>
+</main>
+<dialog id="productDialog" class="product-dialog">
+  <form id="productForm" method="dialog">
+    <div class="dialog-head"><div><p class="eyebrow">INVENTORY RECORD</p><h2 id="dialogTitle">Add product</h2><p class="muted">Required fields are marked with *.</p></div><button type="button" id="closeDialog" class="icon-button" aria-label="Close">✕</button></div>
+    <div id="formFields" class="form-grid"></div>
+    <div class="dialog-actions"><button type="button" id="cancelDialog">Cancel</button><button type="submit" class="primary" id="saveProduct">Save to CSV</button></div>
+  </form>
+</dialog>
+</body></html>
